@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "gRPC GetUser",
+    "summary": "Looks a user up in Redis, falls back to Postgres on a miss, and writes the result back to the cache.",
+    "entry": "entry",
+    "happy_path": [
+      "entry",
+      "cget",
+      "query",
+      "cset"
+    ],
+    "error_path": [
+      "entry",
+      "bad"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "entry",
+      "role": "http_entry",
+      "tech": "gRPC",
+      "label": "GetUser",
+      "sublabel": "Server.GetUser()",
+      "file": "server.go",
+      "line": 19,
+      "data_in": "GetUserRequest",
+      "data_out": "pb.User"
+    },
+    {
+      "id": "cget",
+      "role": "cache_read",
+      "tech": "Redis",
+      "label": "rdb.Get",
+      "sublabel": "user:{id}",
+      "file": "server.go",
+      "line": 23,
+      "data_in": "key",
+      "data_out": "name | miss"
+    },
+    {
+      "id": "query",
+      "role": "db_read",
+      "tech": "Postgres",
+      "label": "SELECT users",
+      "sublabel": "QueryRowContext",
+      "file": "server.go",
+      "line": 27,
+      "data_in": "id",
+      "data_out": "name"
+    },
+    {
+      "id": "cset",
+      "role": "cache_write",
+      "tech": "Redis",
+      "label": "rdb.Set",
+      "sublabel": "user:{id}",
+      "file": "server.go",
+      "line": 31,
+      "data_in": "name",
+      "data_out": ""
+    },
+    {
+      "id": "bad",
+      "role": "error",
+      "tech": "gRPC",
+      "label": "InvalidArgument",
+      "sublabel": "id required",
+      "file": "server.go",
+      "line": 21,
+      "data_in": "",
+      "data_out": "status"
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "cget",
+      "label": "reads",
+      "async": false,
+      "payload": "data",
+      "order": 1
+    },
+    {
+      "from": "cget",
+      "to": "query",
+      "label": "on miss",
+      "async": false,
+      "payload": "data",
+      "order": 2
+    },
+    {
+      "from": "query",
+      "to": "cset",
+      "label": "fills",
+      "async": false,
+      "payload": "db",
+      "order": 3
+    },
+    {
+      "from": "entry",
+      "to": "bad",
+      "label": "rejects",
+      "async": false,
+      "payload": "error",
+      "order": 4
+    }
+  ]
+}

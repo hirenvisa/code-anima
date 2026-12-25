@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "POST /orders",
+    "summary": "A JWT guard admits the request, the order is saved through TypeORM, and order.created is published to Kafka.",
+    "entry": "entry",
+    "happy_path": [
+      "entry",
+      "auth",
+      "svc",
+      "save",
+      "pub"
+    ],
+    "error_path": [
+      "entry",
+      "auth",
+      "deny"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "entry",
+      "role": "http_entry",
+      "tech": "NestJS",
+      "label": "POST /orders",
+      "sublabel": "OrdersController.create()",
+      "file": "src/orders.controller.ts",
+      "line": 11,
+      "data_in": "CreateOrderDto",
+      "data_out": "Order"
+    },
+    {
+      "id": "auth",
+      "role": "auth",
+      "tech": "NestJS",
+      "label": "AuthGuard",
+      "sublabel": "jwt.verifyAsync()",
+      "file": "src/auth.guard.ts",
+      "line": 8,
+      "data_in": "Bearer token",
+      "data_out": "request.user"
+    },
+    {
+      "id": "svc",
+      "role": "service",
+      "tech": "NestJS",
+      "label": "OrdersService",
+      "sublabel": "create()",
+      "file": "src/orders.service.ts",
+      "line": 15,
+      "data_in": "CreateOrderDto",
+      "data_out": "Order"
+    },
+    {
+      "id": "save",
+      "role": "db_write",
+      "tech": "TypeORM",
+      "label": "repository.save",
+      "sublabel": "orders table",
+      "file": "src/orders.service.ts",
+      "line": 16,
+      "data_in": "CreateOrderDto",
+      "data_out": "Order"
+    },
+    {
+      "id": "pub",
+      "role": "queue_pub",
+      "tech": "Kafka",
+      "label": "order.created",
+      "sublabel": "producer.send()",
+      "file": "src/orders.service.ts",
+      "line": 17,
+      "data_in": "Order",
+      "data_out": ""
+    },
+    {
+      "id": "deny",
+      "role": "error",
+      "tech": "NestJS",
+      "label": "401 Unauthorized",
+      "sublabel": "missing token",
+      "file": "src/auth.guard.ts",
+      "line": 11,
+      "data_in": "",
+      "data_out": "401"
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "auth",
+      "label": "guards",
+      "async": false,
+      "payload": "auth",
+      "order": 1
+    },
+    {
+      "from": "auth",
+      "to": "svc",
+      "label": "admits",
+      "async": false,
+      "payload": "data",
+      "order": 2
+    },
+    {
+      "from": "svc",
+      "to": "save",
+      "label": "saves",
+      "async": false,
+      "payload": "data",
+      "order": 3
+    },
+    {
+      "from": "save",
+      "to": "pub",
+      "label": "publishes",
+      "async": false,
+      "payload": "queue",
+      "order": 4
+    },
+    {
+      "from": "auth",
+      "to": "deny",
+      "label": "rejects",
+      "async": false,
+      "payload": "error",
+      "order": 5
+    }
+  ]
+}

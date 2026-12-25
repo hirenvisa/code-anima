@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "title": "POST /api/orders",
+    "summary": "Authenticates the caller, prices the items from a Redis-cached product list, then writes the order to Postgres.",
+    "entry": "entry",
+    "happy_path": [
+      "entry",
+      "auth",
+      "svc",
+      "cget",
+      "prices",
+      "cset",
+      "insert"
+    ],
+    "error_path": [
+      "entry",
+      "auth",
+      "deny"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "entry",
+      "role": "http_entry",
+      "tech": "Express",
+      "label": "POST /api/orders",
+      "sublabel": "route handler",
+      "file": "src/app.js",
+      "line": 8,
+      "data_in": "items[]",
+      "data_out": "201 Order"
+    },
+    {
+      "id": "auth",
+      "role": "auth",
+      "tech": "jsonwebtoken",
+      "label": "requireAuth",
+      "sublabel": "jwt.verify()",
+      "file": "src/auth.js",
+      "line": 3,
+      "data_in": "Bearer token",
+      "data_out": "req.user"
+    },
+    {
+      "id": "svc",
+      "role": "service",
+      "tech": "node",
+      "label": "createOrder",
+      "sublabel": "orderService",
+      "file": "src/orderService.js",
+      "line": 4,
+      "data_in": "userId, items",
+      "data_out": "Order"
+    },
+    {
+      "id": "cget",
+      "role": "cache_read",
+      "tech": "Redis",
+      "label": "redis.get",
+      "sublabel": "prices",
+      "file": "src/orderService.js",
+      "line": 5,
+      "data_in": "key",
+      "data_out": "JSON | null"
+    },
+    {
+      "id": "prices",
+      "role": "db_read",
+      "tech": "Postgres",
+      "label": "SELECT products",
+      "sublabel": "cache miss",
+      "file": "src/orderService.js",
+      "line": 7,
+      "data_in": "",
+      "data_out": "rows"
+    },
+    {
+      "id": "cset",
+      "role": "cache_write",
+      "tech": "Redis",
+      "label": "redis.setEx",
+      "sublabel": "prices, 60 s",
+      "file": "src/orderService.js",
+      "line": 9,
+      "data_in": "JSON",
+      "data_out": ""
+    },
+    {
+      "id": "insert",
+      "role": "db_write",
+      "tech": "Postgres",
+      "label": "INSERT orders",
+      "sublabel": "pool.query",
+      "file": "src/orderService.js",
+      "line": 12,
+      "data_in": "userId, total",
+      "data_out": "row"
+    },
+    {
+      "id": "deny",
+      "role": "error",
+      "tech": "Express",
+      "label": "401 invalid token",
+      "sublabel": "requireAuth catch",
+      "file": "src/auth.js",
+      "line": 9,
+      "data_in": "",
+      "data_out": "401"
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "auth",
+      "label": "calls",
+      "async": false,
+      "payload": "auth",
+      "order": 1
+    },
+    {
+      "from": "auth",
+      "to": "svc",
+      "label": "next",
+      "async": false,
+      "payload": "auth",
+      "order": 2
+    },
+    {
+      "from": "svc",
+      "to": "cget",
+      "label": "reads",
+      "async": false,
+      "payload": "data",
+      "order": 3
+    },
+    {
+      "from": "cget",
+      "to": "prices",
+      "label": "on miss",
+      "async": false,
+      "payload": "db",
+      "order": 4
+    },
+    {
+      "from": "prices",
+      "to": "cset",
+      "label": "fills",
+      "async": false,
+      "payload": "db",
+      "order": 5
+    },
+    {
+      "from": "cset",
+      "to": "insert",
+      "label": "then",
+      "async": false,
+      "payload": "data",
+      "order": 6
+    },
+    {
+      "from": "auth",
+      "to": "deny",
+      "label": "rejects",
+      "async": false,
+      "payload": "error",
+      "order": 7
+    }
+  ]
+}

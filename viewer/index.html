@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{THEME}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>{{TITLE}}</title>
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t-entry"></h1>
+  <span class="where" id="t-where"></span>
+  <span id="status" role="status"></span>
+  <button type="button" id="pause">⏸ pause</button>
+  <button type="button" id="embed">copy embed</button>
+</header>
+<nav aria-label="Paths and legend">
+  <fieldset>
+    <legend hidden>Path</legend>
+    <h2>PATHS</h2>
+    <label><input type="radio" name="path" value="happy" checked> Happy</label>
+    <label><input type="radio" name="path" value="error"> Error</label>
+    <label><input type="radio" name="path" value="full"> Full</label>
+  </fieldset>
+  <h2>SIGNALS</h2>
+  <ul>
+    <li><span class="dot" style="background:var(--amber)"></span>auth / token</li>
+    <li><span class="dot" style="background:var(--blue)"></span>payload</li>
+    <li><span class="dot" style="background:var(--green)"></span>db result</li>
+    <li><span class="dot" style="background:var(--purple)"></span>queue msg</li>
+    <li><span class="dot" style="background:var(--red)"></span>error</li>
+    <li><span class="line"></span>sync</li>
+    <li><span class="line async"></span>async</li>
+  </ul>
+  <p id="summary"></p>
+</nav>
+<main id="stage">
+  <div id="surface"><canvas id="canvas" role="img"></canvas></div>
+</main>
+<aside id="drawer" aria-label="Node detail" inert>
+  <div id="grip" aria-hidden="true"></div>
+  <button type="button" id="close" aria-label="Close detail">✕</button>
+  <h2 id="d-title"></h2>
+  <p id="d-meta"></p>
+  <p id="d-data"></p>
+  <pre><code id="d-code"></code></pre>
+  <p id="d-where"></p>
+</aside>
+<script type="application/json" id="graph">{{GRAPH}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

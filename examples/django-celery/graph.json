@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "title": "POST create_invoice",
+    "summary": "A logged-in user creates an invoice row; a Celery task later renders it and uploads the file to S3.",
+    "entry": "entry",
+    "happy_path": [
+      "entry",
+      "auth",
+      "save",
+      "pub",
+      "work",
+      "load",
+      "s3"
+    ],
+    "error_path": [
+      "entry",
+      "auth",
+      "bad"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "entry",
+      "role": "http_entry",
+      "tech": "Django",
+      "label": "create_invoice",
+      "sublabel": "POST view",
+      "file": "orders/views.py",
+      "line": 11,
+      "data_in": "amount",
+      "data_out": "202 {id}"
+    },
+    {
+      "id": "auth",
+      "role": "auth",
+      "tech": "Django",
+      "label": "@login_required",
+      "sublabel": "session check",
+      "file": "orders/views.py",
+      "line": 10,
+      "data_in": "session",
+      "data_out": "request.user"
+    },
+    {
+      "id": "save",
+      "role": "db_write",
+      "tech": "Django ORM",
+      "label": "Invoice.create",
+      "sublabel": "objects.create()",
+      "file": "orders/views.py",
+      "line": 15,
+      "data_in": "owner, amount",
+      "data_out": "Invoice"
+    },
+    {
+      "id": "pub",
+      "role": "queue_pub",
+      "tech": "Celery",
+      "label": "render_invoice",
+      "sublabel": ".delay(id)",
+      "file": "orders/views.py",
+      "line": 16,
+      "data_in": "invoice.id",
+      "data_out": ""
+    },
+    {
+      "id": "work",
+      "role": "queue_sub",
+      "tech": "Celery",
+      "label": "worker",
+      "sublabel": "@shared_task",
+      "file": "orders/tasks.py",
+      "line": 9,
+      "data_in": "invoice_id",
+      "data_out": ""
+    },
+    {
+      "id": "load",
+      "role": "db_read",
+      "tech": "Django ORM",
+      "label": "Invoice.get",
+      "sublabel": "by id",
+      "file": "orders/tasks.py",
+      "line": 11,
+      "data_in": "id",
+      "data_out": "Invoice"
+    },
+    {
+      "id": "s3",
+      "role": "storage",
+      "tech": "S3",
+      "label": "put_object",
+      "sublabel": "bucket invoices",
+      "file": "orders/tasks.py",
+      "line": 13,
+      "data_in": "text body",
+      "data_out": ""
+    },
+    {
+      "id": "bad",
+      "role": "error",
+      "tech": "Django",
+      "label": "400 amount required",
+      "sublabel": "validation",
+      "file": "orders/views.py",
+      "line": 14,
+      "data_in": "",
+      "data_out": "400"
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry",
+      "to": "auth",
+      "label": "calls",
+      "async": false,
+      "payload": "auth",
+      "order": 1
+    },
+    {
+      "from": "auth",
+      "to": "save",
+      "label": "passes",
+      "async": false,
+      "payload": "data",
+      "order": 2
+    },
+    {
+      "from": "save",
+      "to": "pub",
+      "label": "enqueues",
+      "async": false,
+      "payload": "queue",
+      "order": 3
+    },
+    {
+      "from": "pub",
+      "to": "work",
+      "label": "delivers",
+      "async": true,
+      "payload": "queue",
+      "order": 4
+    },
+    {
+      "from": "work",
+      "to": "load",
+      "label": "loads",
+      "async": false,
+      "payload": "data",
+      "order": 5
+    },
+    {
+      "from": "load",
+      "to": "s3",
+      "label": "uploads",
+      "async": false,
+      "payload": "db",
+      "order": 6
+    },
+    {
+      "from": "auth",
+      "to": "bad",
+      "label": "rejects",
+      "async": false,
+      "payload": "error",
+      "order": 7
+    }
+  ]
+}
