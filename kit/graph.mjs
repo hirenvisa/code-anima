@@ -45,6 +45,14 @@ export function finalizeGraph(graph, project, framework) {
     const snippet = lines ? redact(lines.slice(n.line - 1, n.line - 1 + SNIPPET_LINES).join('\n').trimEnd()) : '';
     return { ...n, snippet };
   });
+  const swimlanes = graph.meta.swimlanes;
+  if (swimlanes) {
+    for (const n of graph.nodes) {
+      if (!(Number.isInteger(n.lane) && n.lane >= 0 && n.lane < swimlanes.length)) {
+        problems.push(`node ${n.id}: lane must be an index into meta.swimlanes`);
+      }
+    }
+  }
   for (const e of graph.edges) {
     if (!ids.has(e.from) || !ids.has(e.to)) problems.push(`edge ${e.from} -> ${e.to}: unknown node`);
   }

@@ -5,9 +5,11 @@ import { parseArgs } from 'node:util';
 import { ingest } from './kit/ingest.mjs';
 import { analyze } from './kit/analyze.mjs';
 import { finalizeGraph } from './kit/graph.mjs';
-import { bundle } from './kit/bundle.mjs';
+import { bundle, bundleTopic } from './kit/bundle.mjs';
+import { finalizeTopic } from './kit/topic.mjs';
 
 const USAGE = `Usage: node build.mjs <path|git-url> [options]
+       node build.mjs --topic <topic.json> [--out <file>] [--light]
   --out <file>     output HTML (default: graph.html)
   --light          light theme
   --entry <text>   which flow to trace, e.g. "POST /orders"
@@ -21,11 +23,18 @@ async function main() {
     options: {
       out: { type: 'string', default: 'graph.html' }, light: { type: 'boolean' }, entry: { type: 'string' },
       analyze: { type: 'boolean' }, graph: { type: 'string' }, json: { type: 'boolean' }, help: { type: 'boolean' },
+      topic: { type: 'string' },
     },
   });
-  if (values.help || positionals.length !== 1) {
+  if (values.help || positionals.length !== (values.topic ? 0 : 1)) {
     console.log(USAGE);
     process.exit(values.help ? 0 : 1);
+  }
+
+  if (values.topic) {
+    const topic = finalizeTopic(JSON.parse(fs.readFileSync(values.topic, 'utf8')));
+    fs.writeFileSync(values.out, bundleTopic(topic, { light: values.light }));
+    return console.error(`Wrote ${values.out}: ${topic.views.length} views, ${topic.sources.length} sources, checked ${topic.meta.checked}`);
   }
 
   const project = ingest(positionals[0]);

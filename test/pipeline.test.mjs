@@ -70,3 +70,34 @@ test('semantic pass parses structured output and rejects an early stop', async (
   assert.equal(sent.output_config.format.type, 'json_schema');
   await assert.rejects(extractGraph({}, { client: client('refusal') }), /refusal/);
 });
+
+test('C#: attributes, bus handlers and EF calls are recognised', async () => {
+  const text = `
+using Microsoft.AspNetCore.Mvc;
+public class OrdersController {
+  [Authorize]
+  [HttpPost("checkout")]
+  public async Task Checkout() { await _eventBus.Publish(evt); await _context.SaveChangesAsync(); }
+}
+public class Placed : IIntegrationEventHandler<OrderPlaced> {
+  public async Task Handle(OrderPlaced e) { await _orderRepository.GetAsync(1); }
+}`;
+  const report = await analyze({ name: 'x', language: 'csharp', files: [{ path: 'A.cs', language: 'csharp', text }] });
+  assert.deepEqual(report.entry_candidates.map((e) => e.role), ['http_entry', 'queue_sub']);
+  assert.deepEqual(report.sites.map((s) => s.role), ['queue_pub', 'db_write', 'db_read']);
+});
+
+test('swimlanes put each service on its own row, and a bad lane is rejected', () => {
+  const node = (id, lane, role = 'service') => ({ id, lane, role, label: id, file: 'a.js', line: 1 });
+  const project = { name: 'x', language: 'javascript', files: [{ path: 'a.js', text: 'a' }] };
+  const graph = {
+    meta: { entry: 'a', swimlanes: ['ONE', 'TWO'] },
+    nodes: [node('a', 0, 'http_entry'), node('b', 0, 'queue_pub'), node('c', 1, 'queue_sub')],
+    edges: [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }],
+  };
+  const { boxes, headers } = layout(finalizeGraph(graph, project), 1280);
+  assert.equal(boxes.get('a').y, boxes.get('b').y);
+  assert.ok(boxes.get('c').y > boxes.get('b').y);
+  assert.deepEqual(headers.map((h) => h.text), ['ONE', 'TWO']);
+  assert.throws(() => finalizeGraph({ ...graph, nodes: [node('a', 2)], edges: [] }, project), /lane must be an index/);
+});

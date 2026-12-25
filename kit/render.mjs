@@ -26,6 +26,8 @@ export function readTheme(element) {
   return { ...Object.fromEntries(names.map((n) => [n, get(n)])), font: get('font') };
 }
 
+const toneOf = (node) => node.tone ?? ROLE_COLOR[node.role];
+
 /** Flatten an edge into points with cumulative length, for constant-speed travel. */
 export function measure(segments) {
   const points = [];
@@ -89,7 +91,7 @@ export function drawScene(ctx, scene) {
 
   view.edges.forEach((edge, i) => {
     const on = activeEdges.has(i);
-    const color = theme[edge.payload === 'error' ? 'red' : ROLE_COLOR[nodes.get(edge.to).role]];
+    const color = theme[edge.payload === 'error' ? 'red' : toneOf(nodes.get(edge.to))];
     ctx.globalAlpha = on ? 0.55 : 0.12;
     ctx.strokeStyle = color;
     ctx.lineWidth = 1.5;
@@ -107,7 +109,7 @@ export function drawScene(ctx, scene) {
 
   for (const [id, box] of view.boxes) {
     const node = nodes.get(id);
-    const tone = ROLE_COLOR[node.role];
+    const tone = toneOf(node);
     ctx.globalAlpha = activeNodes.has(id) ? 1 : 0.28;
 
     ctx.save();

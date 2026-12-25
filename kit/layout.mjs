@@ -17,7 +17,8 @@ const GAP_Y = 34;
 const PAD = 40;
 const HEADER = 34;
 
-const laneOf = (node) => Math.max(0, LANES.findIndex((l) => l.roles.includes(node.role)));
+// Topic flows name a lane outright; code graphs derive it from the role.
+const laneOf = (node) => node.lane ?? Math.max(0, LANES.findIndex((l) => l.roles.includes(node.role)));
 
 // Longest chain of same-lane callers, so controller -> service -> helper reads left to right.
 function depths(nodes, edges) {
@@ -112,11 +113,77 @@ function routeNarrow(a, b, edge) {
 function flowOrder(graph) {
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const hops = graph.edges.flatMap((e) => [e.from, e.to]);
-  return [...new Set([graph.meta.entry, ...hops, ...byId.keys()])].map((id) => byId.get(id));
+  return [...new Set([graph.meta.entry, ...hops, ...byId.keys()])].map((id) => byId.get(id)).filter(Boolean);
 }
 
-export function layout(graph, width) {
+// Swimlanes, for flows that go back and forth between services: one row per service, nodes left
+// to right in the order listed, error exits underneath whatever raises them.
+function swimlanes(graph) {
+  const gapX = 48;
+  const gutter = 76;
+  const boxes = new Map();
+  const headers = [];
+  const rowTop = [];
+  const failures = graph.nodes.filter((n) => n.role === 'error');
+  let y = PAD;
+  let columns = 1;
+  graph.meta.swimlanes.forEach((name, row) => {
+    headers.push({ text: name, x: PAD, y });
+    const top = y + HEADER;
+    rowTop[row] = top;
+    const members = graph.nodes.filter((n) => n.lane === row && n.role !== 'error');
+    members.forEach((n, column) => boxes.set(n.id, { id: n.id, x: PAD + column * (NODE_W + gapX), y: top, w: NODE_W, h: NODE_H, column, row }));
+    columns = Math.max(columns, members.length);
+    let below = false;
+    for (const n of failures.filter((x) => x.lane === row)) {
+      const source = boxes.get(graph.edges.find((e) => e.to === n.id)?.from);
+      const column = source?.row === row ? source.column : 0;
+      boxes.set(n.id, { id: n.id, x: PAD + column * (NODE_W + gapX), y: top + NODE_H + GAP_Y, w: NODE_W, h: NODE_H, column, row });
+      below = true;
+    }
+    y = top + NODE_H + (below ? GAP_Y + NODE_H : 0) + gutter;
+  });
+
+  const used = new Map(); // parallel runs in one gutter are spaced apart
+  const track = (key) => { const n = used.get(key) ?? 0; used.set(key, n + 1); return n * 9; };
+  const via = (x1, y1, x2, y2, mid) => [
+    [x1, y1, x1, mid, x1, mid, x1, mid],
+    curve(x1, mid, x2, mid),
+    [x2, mid, x2, mid, x2, mid, x2, y2],
+  ];
+  const edges = graph.edges.map((e) => {
+    const a = boxes.get(e.from);
+    const b = boxes.get(e.to);
+    const ax = a.x + a.w / 2;
+    const bx = b.x + b.w / 2;
+    let segments;
+    if (a.row === b.row && a.column === b.column) segments = [curve(ax, a.y + a.h, bx, b.y)];
+    else if (a.row === b.row && b.column === a.column + 1 && a.y === b.y) {
+      segments = [curve(a.x + a.w, a.y + a.h / 2, b.x, b.y + b.h / 2)];
+    } else if (a.row === b.row) {
+      const mid = rowTop[a.row] - 10 - track(`over${a.row}`);
+      segments = via(ax, a.y, bx, b.y, mid);
+    } else {
+      const down = b.row > a.row;
+      const mid = down ? rowTop[b.row] - HEADER - 14 - track(`into${b.row}`) : rowTop[b.row] + NODE_H + 18 + track(`up${b.row}`);
+      segments = via(ax, down ? a.y + a.h : a.y, bx, down ? b.y : b.y + b.h, mid);
+    }
+    return { ...e, segments };
+  });
+  return {
+    narrow: false,
+    width: PAD * 2 + columns * NODE_W + (columns - 1) * gapX,
+    height: y - gutter + PAD,
+    boxes, edges, headers,
+  };
+}
+
+export function layout(graph, width, lanes = LANES) {
   const narrow = width < 620;
+  if (graph.meta.swimlanes) {
+    if (!narrow) return swimlanes(graph);
+    lanes = graph.meta.swimlanes.map((name) => ({ name }));
+  }
   const { lane, depth } = depths(graph.nodes, graph.edges);
   const key = (n) => lane.get(n.id) * 100 + depth.get(n.id);
   const keys = [...new Set(graph.nodes.map(key))].sort((a, b) => a - b);
@@ -137,7 +204,7 @@ export function layout(graph, width) {
     ordered.forEach((n, row) => {
       const l = lane.get(n.id);
       if (row === 0 || lane.get(ordered[row - 1].id) !== l) {
-        headers.push({ text: LANES[l].name, x: 36, y: y - 8 });
+        headers.push({ text: lanes[l].name, x: 36, y: y - 8 });
         if (row) y += 6;
       }
       boxes.set(n.id, { id: n.id, x: 36, y, w, h: NODE_H, column: 0, row });
@@ -159,7 +226,7 @@ export function layout(graph, width) {
     const x = PAD + i * (NODE_W + GAP_X);
     const offset = top + (height - (column.length * (NODE_H + GAP_Y) - GAP_Y)) / 2;
     column.forEach((n, row) => boxes.set(n.id, { id: n.id, x, y: offset + row * (NODE_H + GAP_Y), w: NODE_W, h: NODE_H, column: i, row }));
-    const name = LANES[lane.get(column[0].id)].name;
+    const name = lanes[lane.get(column[0].id)].name;
     if (headers.at(-1)?.text !== name) headers.push({ text: name, x, y: PAD });
   });
 

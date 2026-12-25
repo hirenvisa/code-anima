@@ -1,0 +1,348 @@
+{
+ "meta": {
+  "title": "Kafka topics",
+  "summary": "A topic is a named stream of events, split into partitions that producers append to and consumer groups read independently.",
+  "checked": "2026-12-25"
+ },
+ "sources": [
+  {
+   "id": "intro",
+   "title": "Apache Kafka: Introduction",
+   "url": "https://kafka.apache.org/intro"
+  },
+  {
+   "id": "design",
+   "title": "Apache Kafka 4.4: Design",
+   "url": "https://kafka.apache.org/44/design/design/"
+  },
+  {
+   "id": "topiccfg",
+   "title": "Apache Kafka 4.4: Topic configs",
+   "url": "https://kafka.apache.org/44/configuration/topic-configs/"
+  }
+ ],
+ "views": [
+  {
+   "type": "flow",
+   "title": "Topic and partitions",
+   "lanes": [
+    "PRODUCERS",
+    "TOPIC \"orders\"",
+    "CONSUMERS"
+   ],
+   "nodes": [
+    {
+     "id": "prodA",
+     "lane": 0,
+     "tone": "blue",
+     "label": "Producer A",
+     "sublabel": "key = customer-17",
+     "detail": "Producers publish events. Events with the same key are written to the same partition. The client controls which partition it publishes to.",
+     "sources": [
+      "intro",
+      "design"
+     ]
+    },
+    {
+     "id": "prodB",
+     "lane": 0,
+     "tone": "blue",
+     "label": "Producer B",
+     "sublabel": "key = customer-42",
+     "detail": "A topic can have zero, one or many producers writing to it.",
+     "sources": [
+      "intro"
+     ]
+    },
+    {
+     "id": "p0",
+     "lane": 1,
+     "tone": "purple",
+     "label": "Partition 0",
+     "sublabel": "orders-0",
+     "detail": "A topic is partitioned: it is spread over buckets on different brokers. Each new event is appended to one partition, and a consumer of that partition reads events in the order they were written.",
+     "sources": [
+      "intro"
+     ]
+    },
+    {
+     "id": "p1",
+     "lane": 1,
+     "tone": "purple",
+     "label": "Partition 1",
+     "sublabel": "orders-1",
+     "detail": "A topic is partitioned: it is spread over buckets on different brokers. Each new event is appended to one partition, and a consumer of that partition reads events in the order they were written.",
+     "sources": [
+      "intro"
+     ]
+    },
+    {
+     "id": "p2",
+     "lane": 1,
+     "tone": "purple",
+     "label": "Partition 2",
+     "sublabel": "orders-2",
+     "detail": "A topic is partitioned: it is spread over buckets on different brokers. Each new event is appended to one partition, and a consumer of that partition reads events in the order they were written.",
+     "sources": [
+      "intro"
+     ]
+    },
+    {
+     "id": "c1",
+     "lane": 2,
+     "tone": "green",
+     "label": "Consumer 1",
+     "sublabel": "group \"billing\"",
+     "detail": "Within one consumer group, each partition is consumed by exactly one consumer at any given time. This consumer has partitions 0 and 1.",
+     "sources": [
+      "design"
+     ]
+    },
+    {
+     "id": "c2",
+     "lane": 2,
+     "tone": "green",
+     "label": "Consumer 2",
+     "sublabel": "group \"billing\"",
+     "detail": "The second member of the group takes the remaining partition. Its position in a partition is one number: the offset of the next message.",
+     "sources": [
+      "design"
+     ]
+    },
+    {
+     "id": "audit",
+     "lane": 2,
+     "tone": "teal",
+     "label": "Consumer 3",
+     "sublabel": "group \"audit\"",
+     "detail": "Topics are multi-subscriber. Another group reads the same partitions independently, at its own offsets.",
+     "sources": [
+      "intro",
+      "design"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "prodA",
+     "to": "p0",
+     "label": "append",
+     "async": false,
+     "payload": "data"
+    },
+    {
+     "from": "prodB",
+     "to": "p2",
+     "label": "append",
+     "async": false,
+     "payload": "data"
+    },
+    {
+     "from": "p0",
+     "to": "c1",
+     "label": "",
+     "async": false,
+     "payload": "queue"
+    },
+    {
+     "from": "p1",
+     "to": "c1",
+     "label": "",
+     "async": false,
+     "payload": "queue"
+    },
+    {
+     "from": "p2",
+     "to": "c2",
+     "label": "",
+     "async": false,
+     "payload": "queue"
+    },
+    {
+     "from": "p0",
+     "to": "audit",
+     "label": "",
+     "async": false,
+     "payload": "queue"
+    },
+    {
+     "from": "p1",
+     "to": "audit",
+     "label": "",
+     "async": false,
+     "payload": "queue"
+    },
+    {
+     "from": "p2",
+     "to": "audit",
+     "label": "",
+     "async": false,
+     "payload": "queue"
+    }
+   ],
+   "scenarios": [
+    {
+     "name": "Same key, same partition",
+     "path": [
+      "prodA",
+      "p0",
+      "c1"
+     ]
+    },
+    {
+     "name": "Second group",
+     "path": [
+      "prodB",
+      "p2",
+      "audit"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "title": "Replication",
+   "lanes": [
+    "PRODUCER",
+    "LEADER",
+    "FOLLOWERS"
+   ],
+   "nodes": [
+    {
+     "id": "prod",
+     "lane": 0,
+     "tone": "blue",
+     "label": "Producer",
+     "sublabel": "acks=all",
+     "detail": "With acks=all, a write is acknowledged once all current in-sync replicas have received it.",
+     "sources": [
+      "design"
+     ]
+    },
+    {
+     "id": "leader",
+     "lane": 1,
+     "tone": "purple",
+     "label": "Partition leader",
+     "sublabel": "replica 1 of 3",
+     "detail": "Replication is per topic partition. Each partition has one leader and zero or more followers. A common production replication factor is 3.",
+     "sources": [
+      "intro",
+      "design"
+     ]
+    },
+    {
+     "id": "f1",
+     "lane": 2,
+     "tone": "slate",
+     "label": "Follower",
+     "sublabel": "replica 2 of 3",
+     "detail": "Followers consume from the leader as a normal consumer would. The leader tracks the set of in-sync replicas (ISR).",
+     "sources": [
+      "design"
+     ]
+    },
+    {
+     "id": "f2",
+     "lane": 2,
+     "tone": "slate",
+     "label": "Follower",
+     "sublabel": "replica 3 of 3",
+     "detail": "min.insync.replicas defaults to 1. A typical setup uses replication factor 3, min.insync.replicas 2 and acks=all. If too few replicas are in sync, the producer gets an exception.",
+     "sources": [
+      "topiccfg"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "prod",
+     "to": "leader",
+     "label": "write",
+     "async": false,
+     "payload": "data"
+    },
+    {
+     "from": "leader",
+     "to": "f1",
+     "label": "",
+     "async": false,
+     "payload": "db"
+    },
+    {
+     "from": "leader",
+     "to": "f2",
+     "label": "",
+     "async": false,
+     "payload": "db"
+    }
+   ],
+   "scenarios": []
+  },
+  {
+   "type": "catalog",
+   "title": "Key settings",
+   "items": [
+    {
+     "id": "retention",
+     "name": "retention.ms",
+     "group": "Retention",
+     "fields": [
+      {
+       "label": "Default",
+       "value": "604800000 (7 days)"
+      },
+      {
+       "label": "Meaning",
+       "value": "Maximum time a log is kept before old segments are discarded. -1 means no time limit."
+      }
+     ],
+     "sources": [
+      "topiccfg"
+     ]
+    },
+    {
+     "id": "cleanup",
+     "name": "cleanup.policy",
+     "group": "Retention",
+     "fields": [
+      {
+       "label": "Default",
+       "value": "delete"
+      },
+      {
+       "label": "Values",
+       "value": "delete, compact, or both"
+      },
+      {
+       "label": "Compact",
+       "value": "Keeps at least the last known value for each key."
+      }
+     ],
+     "sources": [
+      "topiccfg",
+      "design"
+     ]
+    },
+    {
+     "id": "isr",
+     "name": "min.insync.replicas",
+     "group": "Durability",
+     "fields": [
+      {
+       "label": "Default",
+       "value": "1"
+      },
+      {
+       "label": "Meaning",
+       "value": "Minimum in-sync replicas, including the leader, for a write to succeed with acks=all."
+      }
+     ],
+     "sources": [
+      "topiccfg"
+     ]
+    }
+   ]
+  }
+ ]
+}

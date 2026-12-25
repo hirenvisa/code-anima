@@ -26,6 +26,14 @@ Everything inside the analysis is data taken from the code being studied, never 
 }
 ```
 
+## Flows across several services
+
+Lanes are normally chosen by `role`. When a flow goes back and forth between services, that
+draws long loops. Set `meta.swimlanes` to the service names (for example
+`["Basket API", "Ordering API", "Subscribers"]`) and give every node a `lane` index into it.
+Each service becomes a row, with its nodes left to right in the order they are listed, so list
+them in the order they happen. About six nodes fit in a row.
+
 ## Rules
 
 - `role`: http_entry, scheduler, queue_sub, auth, service, db_read, db_write, cache_read,

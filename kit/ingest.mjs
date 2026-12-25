@@ -10,14 +10,15 @@ const MAX_FILE_BYTES = 512 * 1024;
 export const LANGUAGES = {
   '.ts': 'typescript', '.mts': 'typescript', '.cts': 'typescript', '.tsx': 'tsx',
   '.js': 'javascript', '.mjs': 'javascript', '.cjs': 'javascript', '.jsx': 'javascript',
-  '.py': 'python', '.go': 'go', '.java': 'java',
+  '.py': 'python', '.go': 'go', '.java': 'java', '.cs': 'csharp',
 };
 
 const SKIP_DIRS = new Set([
   'node_modules', 'dist', 'build', 'out', 'target', 'vendor', 'coverage', '__pycache__',
-  'venv', '.venv', 'env', 'migrations', 'test', 'tests', '__tests__',
+  'venv', '.venv', 'env', 'migrations', 'Migrations', 'bin', 'obj', 'test', 'tests', '__tests__',
 ]);
-const SKIP_FILES = /(\.(test|spec|e2e-spec|d)\.[cm]?[jt]sx?$)|(_test\.go$)|(^test_.*\.py$)|(\.min\.js$)/;
+const TEST_PROJECT = /(Unit|Functional|Integration)Tests?$/; // .NET test projects
+const SKIP_FILES = /(\.(test|spec|e2e-spec|d)\.[cm]?[jt]sx?$)|(_test\.go$)|(^test_.*\.py$)|(\.min\.js$)|(\.(g|Designer)\.cs$)/;
 
 const isUrl = (s) => /^(https?:\/\/|ssh:\/\/|git@)/.test(s);
 
@@ -41,7 +42,7 @@ function walk(root, dir, found) {
     // Symlinks are skipped so a cloned repo cannot pull in files from outside itself.
     if (e.isSymbolicLink()) continue;
     if (e.isDirectory()) {
-      if (!SKIP_DIRS.has(e.name) && !e.name.startsWith('.')) walk(root, full, found);
+      if (!SKIP_DIRS.has(e.name) && !TEST_PROJECT.test(e.name) && !e.name.startsWith('.')) walk(root, full, found);
     } else if (LANGUAGES[path.extname(e.name)] && !SKIP_FILES.test(e.name)) {
       if (fs.statSync(full).size <= MAX_FILE_BYTES) found.push(path.relative(root, full).replaceAll('\\', '/'));
     }
@@ -58,7 +59,7 @@ export function ingest(input) {
     const paths = [];
     if (single) paths.push(path.basename(root));
     else walk(root, root, paths);
-    if (!paths.length) throw new Error(`No supported source files in ${input} (JS/TS, Python, Go, Java).`);
+    if (!paths.length) throw new Error(`No supported source files in ${input} (JS/TS, Python, Go, Java, C#).`);
     if (paths.length > MAX_FILES) {
       throw new Error(`${paths.length} source files exceeds the ${MAX_FILES} cap. Point at a subfolder or an entry file.`);
     }

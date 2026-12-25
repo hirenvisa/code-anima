@@ -11,19 +11,24 @@ const GRAMMARS = {
   python: 'tree-sitter-python/tree-sitter-python.wasm',
   go: 'tree-sitter-go/tree-sitter-go.wasm',
   java: 'tree-sitter-java/tree-sitter-java.wasm',
+  csharp: 'tree-sitter-c-sharp/tree-sitter-c_sharp.wasm',
 };
 
 const FUNCTION_TYPES = new Set([
   'function_declaration', 'generator_function_declaration', 'method_definition', // js/ts
   'arrow_function', 'function_expression',
   'function_definition', // python
-  'method_declaration', 'constructor_declaration', // go, java
+  'method_declaration', 'constructor_declaration', // go, java, c#
+  'local_function_statement', // c#
 ]);
-const CLASS_TYPES = new Set(['class_declaration', 'class_definition', 'interface_declaration']);
-const CALL_TYPES = new Set(['call_expression', 'call', 'method_invocation', 'new_expression', 'object_creation_expression']);
-const IMPORT_TYPES = new Set(['import_statement', 'import_declaration', 'import_from_statement', 'import_spec']);
+const CLASS_TYPES = new Set(['class_declaration', 'class_definition', 'interface_declaration', 'record_declaration']);
+const CALL_TYPES = new Set([
+  'call_expression', 'call', 'method_invocation', 'new_expression', 'object_creation_expression', 'invocation_expression',
+]);
+const IMPORT_TYPES = new Set(['import_statement', 'import_declaration', 'import_from_statement', 'import_spec', 'using_directive']);
 const STRING_TYPES = new Set([
   'string', 'template_string', 'interpreted_string_literal', 'raw_string_literal', 'string_literal',
+  'verbatim_string_literal', 'interpolated_string_expression',
 ]);
 const DECORATOR_TYPES = new Set(['decorator', 'annotation', 'marker_annotation']);
 const INTERESTING_STRING = /^\s*(SELECT|INSERT|UPDATE|DELETE)\b|https?:\/\/|^\/[\w:{}<>/-]+$|^\w+[._]\w+([._]\w+)*$/i;
@@ -63,6 +68,19 @@ function decoratorsOf(node) {
   const collect = (n) => { if (n && DECORATOR_TYPES.has(n.type)) out.push(oneLine(n.text)); };
   for (let prev = node.previousNamedSibling; prev && DECORATOR_TYPES.has(prev.type); prev = prev.previousNamedSibling) collect(prev);
   if (node.parent?.type === 'decorated_definition') node.parent.namedChildren.forEach(collect);
+  // C# attributes: [HttpPost("x")] is reported as @HttpPost("x") so the patterns stay shared.
+  for (const list of node.namedChildren) {
+    if (list.type !== 'attribute_list') continue;
+    for (const a of list.namedChildren) if (a.type === 'attribute') out.push(oneLine(`@${a.text}`));
+  }
+  // Message-bus consumers are marked by the interface their class implements.
+  if (node.type === 'method_declaration' && node.childForFieldName('name')?.text === 'Handle') {
+    let type = node.parent;
+    while (type && !CLASS_TYPES.has(type.type)) type = type.parent;
+    if (type?.namedChildren.some((c) => c.type === 'base_list' && /IIntegrationEventHandler\b/.test(c.text))) {
+      out.push('@integration_event_handler');
+    }
+  }
   for (const child of node.namedChildren) {
     collect(child);
     if (child.type === 'modifiers') child.namedChildren.forEach(collect);

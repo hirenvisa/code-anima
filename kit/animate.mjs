@@ -12,7 +12,7 @@ export function drawPulses(ctx, scene, seconds) {
   view.edges.forEach((edge, i) => {
     if (!activeEdges.has(i)) return;
     const path = paths[i];
-    const travel = path.length / SPEED[mode];
+    const travel = path.length / (SPEED[mode] ?? SPEED.full);
     const period = travel + GAP;
     const t = (seconds - hop++ * STEP) % period;
     if (t < 0 || t > travel || !path.length) return;

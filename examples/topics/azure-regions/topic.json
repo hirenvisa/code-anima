@@ -1,0 +1,1983 @@
+{
+ "meta": {
+  "title": "Azure regions",
+  "summary": "The 60 public-cloud regions on Microsoft's region list (page updated 2026-12-08). Sovereign clouds are not included. Sweden South and Taiwan Northwest appear there only as paired regions, so they have no entry.",
+  "checked": "2026-12-25"
+ },
+ "sources": [
+  {
+   "id": "regions",
+   "title": "Microsoft Learn: List of Azure regions",
+   "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-list"
+  }
+ ],
+ "views": [
+  {
+   "type": "catalog",
+   "title": "Regions",
+   "map": true,
+   "items": [
+    {
+     "id": "australiacentral",
+     "name": "Australia Central",
+     "group": "Asia Pacific",
+     "lat": -35.3,
+     "lon": 149.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "australiacentral"
+      },
+      {
+       "label": "Location",
+       "value": "Canberra"
+      },
+      {
+       "label": "Geography",
+       "value": "Australia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Australia Central 2 (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "australiacentral2",
+     "name": "Australia Central 2",
+     "group": "Asia Pacific",
+     "lat": -35.3,
+     "lon": 149.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "australiacentral2"
+      },
+      {
+       "label": "Location",
+       "value": "Canberra"
+      },
+      {
+       "label": "Geography",
+       "value": "Australia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Australia Central"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "australiaeast",
+     "name": "Australia East",
+     "group": "Asia Pacific",
+     "lat": -33.9,
+     "lon": 151.2,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "australiaeast"
+      },
+      {
+       "label": "Location",
+       "value": "New South Wales"
+      },
+      {
+       "label": "Geography",
+       "value": "Australia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Australia Southeast"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "australiasoutheast",
+     "name": "Australia Southeast",
+     "group": "Asia Pacific",
+     "lat": -37.8,
+     "lon": 145.0,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "australiasoutheast"
+      },
+      {
+       "label": "Location",
+       "value": "Victoria"
+      },
+      {
+       "label": "Geography",
+       "value": "Australia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Australia East"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "austriaeast",
+     "name": "Austria East",
+     "group": "Europe",
+     "lat": 48.2,
+     "lon": 16.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "austriaeast"
+      },
+      {
+       "label": "Location",
+       "value": "Vienna"
+      },
+      {
+       "label": "Geography",
+       "value": "Austria"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "belgiumcentral",
+     "name": "Belgium Central",
+     "group": "Europe",
+     "lat": 50.8,
+     "lon": 4.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "belgiumcentral"
+      },
+      {
+       "label": "Location",
+       "value": "Brussels"
+      },
+      {
+       "label": "Geography",
+       "value": "Belgium"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "brazilsouth",
+     "name": "Brazil South",
+     "group": "Americas",
+     "lat": -23.5,
+     "lon": -46.6,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "brazilsouth"
+      },
+      {
+       "label": "Location",
+       "value": "Sao Paulo State"
+      },
+      {
+       "label": "Geography",
+       "value": "Brazil"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "South Central US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "brazilsoutheast",
+     "name": "Brazil Southeast",
+     "group": "Americas",
+     "lat": -22.9,
+     "lon": -43.2,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "brazilsoutheast"
+      },
+      {
+       "label": "Location",
+       "value": "Rio"
+      },
+      {
+       "label": "Geography",
+       "value": "Brazil"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Brazil South"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "canadacentral",
+     "name": "Canada Central",
+     "group": "Americas",
+     "lat": 43.7,
+     "lon": -79.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "canadacentral"
+      },
+      {
+       "label": "Location",
+       "value": "Toronto"
+      },
+      {
+       "label": "Geography",
+       "value": "Canada"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Canada East"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "canadaeast",
+     "name": "Canada East",
+     "group": "Americas",
+     "lat": 46.8,
+     "lon": -71.2,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "canadaeast"
+      },
+      {
+       "label": "Location",
+       "value": "Quebec"
+      },
+      {
+       "label": "Geography",
+       "value": "Canada"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Canada Central"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "centralindia",
+     "name": "Central India",
+     "group": "Asia Pacific",
+     "lat": 18.5,
+     "lon": 73.9,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "centralindia"
+      },
+      {
+       "label": "Location",
+       "value": "Pune"
+      },
+      {
+       "label": "Geography",
+       "value": "India"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "South India"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "centralus",
+     "name": "Central US",
+     "group": "Americas",
+     "lat": 41.6,
+     "lon": -93.6,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "centralus"
+      },
+      {
+       "label": "Location",
+       "value": "Iowa"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "East US 2"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "chilecentral",
+     "name": "Chile Central",
+     "group": "Americas",
+     "lat": -33.4,
+     "lon": -70.7,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "chilecentral"
+      },
+      {
+       "label": "Location",
+       "value": "Santiago"
+      },
+      {
+       "label": "Geography",
+       "value": "Chile"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "denmarkeast",
+     "name": "Denmark East",
+     "group": "Europe",
+     "lat": 55.7,
+     "lon": 12.6,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "denmarkeast"
+      },
+      {
+       "label": "Location",
+       "value": "Copenhagen"
+      },
+      {
+       "label": "Geography",
+       "value": "Denmark"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "eastasia",
+     "name": "East Asia",
+     "group": "Asia Pacific",
+     "lat": 22.3,
+     "lon": 114.2,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "eastasia"
+      },
+      {
+       "label": "Location",
+       "value": "Hong Kong"
+      },
+      {
+       "label": "Geography",
+       "value": "Asia Pacific"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Southeast Asia"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "eastus",
+     "name": "East US",
+     "group": "Americas",
+     "lat": 37.5,
+     "lon": -79.0,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "eastus"
+      },
+      {
+       "label": "Location",
+       "value": "Virginia"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "West US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "eastus2",
+     "name": "East US 2",
+     "group": "Americas",
+     "lat": 37.5,
+     "lon": -79.0,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "eastus2"
+      },
+      {
+       "label": "Location",
+       "value": "Virginia"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "4"
+      },
+      {
+       "label": "Paired region",
+       "value": "Central US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "francecentral",
+     "name": "France Central",
+     "group": "Europe",
+     "lat": 48.9,
+     "lon": 2.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "francecentral"
+      },
+      {
+       "label": "Location",
+       "value": "Paris"
+      },
+      {
+       "label": "Geography",
+       "value": "France"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "France South (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "francesouth",
+     "name": "France South",
+     "group": "Europe",
+     "lat": 43.3,
+     "lon": 5.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "francesouth"
+      },
+      {
+       "label": "Location",
+       "value": "Marseille"
+      },
+      {
+       "label": "Geography",
+       "value": "France"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "France Central"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "germanynorth",
+     "name": "Germany North",
+     "group": "Europe",
+     "lat": 52.5,
+     "lon": 13.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "germanynorth"
+      },
+      {
+       "label": "Location",
+       "value": "Berlin"
+      },
+      {
+       "label": "Geography",
+       "value": "Germany"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Germany West Central"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "germanywestcentral",
+     "name": "Germany West Central",
+     "group": "Europe",
+     "lat": 50.1,
+     "lon": 8.7,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "germanywestcentral"
+      },
+      {
+       "label": "Location",
+       "value": "Frankfurt"
+      },
+      {
+       "label": "Geography",
+       "value": "Germany"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Germany North (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "indiasouthcentral",
+     "name": "India South Central",
+     "group": "Asia Pacific",
+     "lat": 17.4,
+     "lon": 78.5,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "indiasouthcentral"
+      },
+      {
+       "label": "Location",
+       "value": "Hyderabad"
+      },
+      {
+       "label": "Geography",
+       "value": "India"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Central India"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "indonesiacentral",
+     "name": "Indonesia Central",
+     "group": "Asia Pacific",
+     "lat": -6.2,
+     "lon": 106.8,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "indonesiacentral"
+      },
+      {
+       "label": "Location",
+       "value": "Jakarta"
+      },
+      {
+       "label": "Geography",
+       "value": "Indonesia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "israelcentral",
+     "name": "Israel Central",
+     "group": "Middle East",
+     "lat": 31.8,
+     "lon": 35.0,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "israelcentral"
+      },
+      {
+       "label": "Location",
+       "value": "Israel"
+      },
+      {
+       "label": "Geography",
+       "value": "Israel"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "italynorth",
+     "name": "Italy North",
+     "group": "Europe",
+     "lat": 45.5,
+     "lon": 9.2,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "italynorth"
+      },
+      {
+       "label": "Location",
+       "value": "Milan"
+      },
+      {
+       "label": "Geography",
+       "value": "Italy"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "japaneast",
+     "name": "Japan East",
+     "group": "Asia Pacific",
+     "lat": 35.7,
+     "lon": 139.7,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "japaneast"
+      },
+      {
+       "label": "Location",
+       "value": "Tokyo, Saitama"
+      },
+      {
+       "label": "Geography",
+       "value": "Japan"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Japan West"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "japanwest",
+     "name": "Japan West",
+     "group": "Asia Pacific",
+     "lat": 34.7,
+     "lon": 135.5,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "japanwest"
+      },
+      {
+       "label": "Location",
+       "value": "Osaka"
+      },
+      {
+       "label": "Geography",
+       "value": "Japan"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Japan East"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "koreacentral",
+     "name": "Korea Central",
+     "group": "Asia Pacific",
+     "lat": 37.6,
+     "lon": 127.0,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "koreacentral"
+      },
+      {
+       "label": "Location",
+       "value": "Seoul"
+      },
+      {
+       "label": "Geography",
+       "value": "Korea"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Korea South"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "koreasouth",
+     "name": "Korea South",
+     "group": "Asia Pacific",
+     "lat": 35.2,
+     "lon": 129.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "koreasouth"
+      },
+      {
+       "label": "Location",
+       "value": "Busan"
+      },
+      {
+       "label": "Geography",
+       "value": "Korea"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Korea Central"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "malaysiawest",
+     "name": "Malaysia West",
+     "group": "Asia Pacific",
+     "lat": 3.1,
+     "lon": 101.7,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "malaysiawest"
+      },
+      {
+       "label": "Location",
+       "value": "Kuala Lumpur"
+      },
+      {
+       "label": "Geography",
+       "value": "Malaysia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "mexicocentral",
+     "name": "Mexico Central",
+     "group": "Americas",
+     "lat": 20.6,
+     "lon": -100.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "mexicocentral"
+      },
+      {
+       "label": "Location",
+       "value": "Querétaro State"
+      },
+      {
+       "label": "Geography",
+       "value": "Mexico"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "newzealandnorth",
+     "name": "New Zealand North",
+     "group": "Asia Pacific",
+     "lat": -36.8,
+     "lon": 174.8,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "newzealandnorth"
+      },
+      {
+       "label": "Location",
+       "value": "Auckland"
+      },
+      {
+       "label": "Geography",
+       "value": "New Zealand"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "northcentralus",
+     "name": "North Central US",
+     "group": "Americas",
+     "lat": 41.9,
+     "lon": -87.6,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "northcentralus"
+      },
+      {
+       "label": "Location",
+       "value": "Illinois"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3 (preview zones)"
+      },
+      {
+       "label": "Paired region",
+       "value": "South Central US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "northeurope",
+     "name": "North Europe",
+     "group": "Europe",
+     "lat": 53.3,
+     "lon": -6.3,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "northeurope"
+      },
+      {
+       "label": "Location",
+       "value": "Ireland"
+      },
+      {
+       "label": "Geography",
+       "value": "Europe"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "West Europe"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "norwayeast",
+     "name": "Norway East",
+     "group": "Europe",
+     "lat": 59.9,
+     "lon": 10.7,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "norwayeast"
+      },
+      {
+       "label": "Location",
+       "value": "Norway"
+      },
+      {
+       "label": "Geography",
+       "value": "Norway"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Norway West (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "norwaywest",
+     "name": "Norway West",
+     "group": "Europe",
+     "lat": 59.0,
+     "lon": 5.7,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "norwaywest"
+      },
+      {
+       "label": "Location",
+       "value": "Norway"
+      },
+      {
+       "label": "Geography",
+       "value": "Norway"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Norway East"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "polandcentral",
+     "name": "Poland Central",
+     "group": "Europe",
+     "lat": 52.2,
+     "lon": 21.0,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "polandcentral"
+      },
+      {
+       "label": "Location",
+       "value": "Warsaw"
+      },
+      {
+       "label": "Geography",
+       "value": "Poland"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "qatarcentral",
+     "name": "Qatar Central",
+     "group": "Middle East",
+     "lat": 25.3,
+     "lon": 51.5,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "qatarcentral"
+      },
+      {
+       "label": "Location",
+       "value": "Doha"
+      },
+      {
+       "label": "Geography",
+       "value": "Qatar"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "saudiarabiaeast",
+     "name": "Saudi Arabia East",
+     "group": "Middle East",
+     "lat": 26.4,
+     "lon": 50.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "saudiarabiaeast"
+      },
+      {
+       "label": "Location",
+       "value": "Dammam"
+      },
+      {
+       "label": "Geography",
+       "value": "Saudi Arabia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      },
+      {
+       "label": "Access",
+       "value": "Preview"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "southafricanorth",
+     "name": "South Africa North",
+     "group": "Africa",
+     "lat": -26.2,
+     "lon": 28.0,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "southafricanorth"
+      },
+      {
+       "label": "Location",
+       "value": "Johannesburg"
+      },
+      {
+       "label": "Geography",
+       "value": "South Africa"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "South Africa West (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "southafricawest",
+     "name": "South Africa West",
+     "group": "Africa",
+     "lat": -33.9,
+     "lon": 18.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "southafricawest"
+      },
+      {
+       "label": "Location",
+       "value": "Cape Town"
+      },
+      {
+       "label": "Geography",
+       "value": "South Africa"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "South Africa North"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "southcentralus",
+     "name": "South Central US",
+     "group": "Americas",
+     "lat": 29.4,
+     "lon": -98.5,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "southcentralus"
+      },
+      {
+       "label": "Location",
+       "value": "Texas"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "North Central US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "southindia",
+     "name": "South India",
+     "group": "Asia Pacific",
+     "lat": 13.1,
+     "lon": 80.3,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "southindia"
+      },
+      {
+       "label": "Location",
+       "value": "Chennai"
+      },
+      {
+       "label": "Geography",
+       "value": "India"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Central India"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "southeastasia",
+     "name": "Southeast Asia",
+     "group": "Asia Pacific",
+     "lat": 1.35,
+     "lon": 103.8,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "southeastasia"
+      },
+      {
+       "label": "Location",
+       "value": "Singapore"
+      },
+      {
+       "label": "Geography",
+       "value": "Asia Pacific"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "East Asia"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "southeastasia3",
+     "name": "Southeast Asia 3",
+     "group": "Asia Pacific",
+     "lat": 1.6,
+     "lon": 103.6,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "southeastasia3"
+      },
+      {
+       "label": "Location",
+       "value": "Senai"
+      },
+      {
+       "label": "Geography",
+       "value": "Malaysia"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Malaysia West"
+      },
+      {
+       "label": "Access",
+       "value": "Preview"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "spaincentral",
+     "name": "Spain Central",
+     "group": "Europe",
+     "lat": 40.4,
+     "lon": -3.7,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "spaincentral"
+      },
+      {
+       "label": "Location",
+       "value": "Madrid"
+      },
+      {
+       "label": "Geography",
+       "value": "Spain"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "None"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "swedencentral",
+     "name": "Sweden Central",
+     "group": "Europe",
+     "lat": 60.7,
+     "lon": 17.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "swedencentral"
+      },
+      {
+       "label": "Location",
+       "value": "Gävle"
+      },
+      {
+       "label": "Geography",
+       "value": "Sweden"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Sweden South (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "switzerlandnorth",
+     "name": "Switzerland North",
+     "group": "Europe",
+     "lat": 47.4,
+     "lon": 8.5,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "switzerlandnorth"
+      },
+      {
+       "label": "Location",
+       "value": "Zurich"
+      },
+      {
+       "label": "Geography",
+       "value": "Switzerland"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Switzerland West (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "switzerlandwest",
+     "name": "Switzerland West",
+     "group": "Europe",
+     "lat": 46.2,
+     "lon": 6.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "switzerlandwest"
+      },
+      {
+       "label": "Location",
+       "value": "Geneva"
+      },
+      {
+       "label": "Geography",
+       "value": "Switzerland"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "Switzerland North"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "taiwannorth",
+     "name": "Taiwan North",
+     "group": "Asia Pacific",
+     "lat": 25.0,
+     "lon": 121.5,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "taiwannorth"
+      },
+      {
+       "label": "Location",
+       "value": "Taipei"
+      },
+      {
+       "label": "Geography",
+       "value": "Taiwan"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "Taiwan Northwest (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "uaecentral",
+     "name": "UAE Central",
+     "group": "Middle East",
+     "lat": 24.5,
+     "lon": 54.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "uaecentral"
+      },
+      {
+       "label": "Location",
+       "value": "Abu Dhabi"
+      },
+      {
+       "label": "Geography",
+       "value": "UAE"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "UAE North"
+      },
+      {
+       "label": "Access",
+       "value": "Restricted"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "uaenorth",
+     "name": "UAE North",
+     "group": "Middle East",
+     "lat": 25.2,
+     "lon": 55.3,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "uaenorth"
+      },
+      {
+       "label": "Location",
+       "value": "Dubai"
+      },
+      {
+       "label": "Geography",
+       "value": "UAE"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "UAE Central (restricted)"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "uksouth",
+     "name": "UK South",
+     "group": "Europe",
+     "lat": 51.5,
+     "lon": -0.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "uksouth"
+      },
+      {
+       "label": "Location",
+       "value": "London"
+      },
+      {
+       "label": "Geography",
+       "value": "United Kingdom"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "UK West"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "ukwest",
+     "name": "UK West",
+     "group": "Europe",
+     "lat": 51.5,
+     "lon": -3.2,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "ukwest"
+      },
+      {
+       "label": "Location",
+       "value": "Cardiff"
+      },
+      {
+       "label": "Geography",
+       "value": "United Kingdom"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "UK South"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "westcentralus",
+     "name": "West Central US",
+     "group": "Americas",
+     "lat": 41.1,
+     "lon": -104.8,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "westcentralus"
+      },
+      {
+       "label": "Location",
+       "value": "Wyoming"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "West US 2"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "westeurope",
+     "name": "West Europe",
+     "group": "Europe",
+     "lat": 52.4,
+     "lon": 4.9,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "westeurope"
+      },
+      {
+       "label": "Location",
+       "value": "Netherlands"
+      },
+      {
+       "label": "Geography",
+       "value": "Europe"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "North Europe"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "westindia",
+     "name": "West India",
+     "group": "Asia Pacific",
+     "lat": 19.1,
+     "lon": 72.9,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "westindia"
+      },
+      {
+       "label": "Location",
+       "value": "Mumbai"
+      },
+      {
+       "label": "Geography",
+       "value": "India"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "South India"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "westus",
+     "name": "West US",
+     "group": "Americas",
+     "lat": 37.8,
+     "lon": -122.4,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "westus"
+      },
+      {
+       "label": "Location",
+       "value": "California"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "Not listed (N/A)"
+      },
+      {
+       "label": "Paired region",
+       "value": "East US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "westus2",
+     "name": "West US 2",
+     "group": "Americas",
+     "lat": 47.2,
+     "lon": -119.9,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "westus2"
+      },
+      {
+       "label": "Location",
+       "value": "Washington"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "West Central US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    },
+    {
+     "id": "westus3",
+     "name": "West US 3",
+     "group": "Americas",
+     "lat": 33.4,
+     "lon": -112.1,
+     "fields": [
+      {
+       "label": "Programmatic name",
+       "value": "westus3"
+      },
+      {
+       "label": "Location",
+       "value": "Phoenix"
+      },
+      {
+       "label": "Geography",
+       "value": "United States"
+      },
+      {
+       "label": "Availability zones",
+       "value": "3"
+      },
+      {
+       "label": "Paired region",
+       "value": "East US"
+      }
+     ],
+     "sources": [
+      "regions"
+     ]
+    }
+   ]
+  }
+ ]
+}

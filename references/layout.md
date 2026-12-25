@@ -8,3 +8,5 @@ Edges are cubic beziers. A sync edge that would cross a node hops above the diag
 backward edges dip below it.
 
 Under 620 px of canvas width, nodes stack in one column in flow order.
+
+Topic flows name their lanes and give each node a lane number, then use the same routing.

@@ -1,19 +1,13 @@
 // Page wiring: path selector, hit targets, drawer, pause, resize and the frame loop.
-/* global layout, readTheme, measure, drawScene, drawPulses, ROLE_COLOR */
+/* global createStage, wirePause, hitTarget, ROLE_COLOR */
 
 const graph = JSON.parse(document.getElementById('graph').textContent);
 const nodes = new Map(graph.nodes.map((n) => [n.id, n]));
 const $ = (id) => document.getElementById(id);
-const stage = $('stage');
-const surface = $('surface');
 const canvas = $('canvas');
-const ctx = canvas.getContext('2d');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const state = { mode: 'happy', selected: null, pinned: false, paused: false, clock: 0, last: null };
-let scene;
-let scale = 1;
-const base = document.createElement('canvas'); // static layer, redrawn only on change
+const state = { mode: 'happy', selected: null, pinned: false };
+let view;
 
 function activeSets(view) {
   const path = state.mode === 'full' ? null : graph.meta[`${state.mode}_path`];
@@ -21,62 +15,6 @@ function activeSets(view) {
   const pairs = new Set(path.slice(1).map((to, i) => JSON.stringify([path[i], to])));
   const activeEdges = new Set([...view.edges.keys()].filter((i) => pairs.has(JSON.stringify([view.edges[i].from, view.edges[i].to]))));
   return { activeNodes: new Set(path), activeEdges };
-}
-
-function paint(target) {
-  const dpr = devicePixelRatio || 1;
-  target.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-}
-
-function redraw() {
-  Object.assign(scene, activeSets(scene.view), { selected: state.selected, mode: state.mode, still: reduced.matches });
-  const layer = base.getContext('2d');
-  paint(layer);
-  drawScene(layer, scene);
-  frame();
-}
-
-function frame() {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(base, 0, 0);
-  if (reduced.matches) return;
-  paint(ctx);
-  drawPulses(ctx, scene, state.clock);
-}
-
-function tick(now) {
-  if (!state.paused && !reduced.matches) {
-    state.clock += Math.min(0.05, (now - (state.last ?? now)) / 1000);
-    frame();
-  }
-  state.last = now;
-  requestAnimationFrame(tick);
-}
-
-function reflow() {
-  const width = stage.clientWidth;
-  const view = layout(graph, width);
-  scale = view.narrow ? Math.min(1, width / view.width) : Math.max(0.7, Math.min(1.15, width / view.width, stage.clientHeight / view.height));
-  const dpr = devicePixelRatio || 1;
-  const w = view.width * scale;
-  const h = view.height * scale;
-  surface.style.width = `${w}px`;
-  surface.style.height = `${h}px`;
-  for (const c of [canvas, base]) {
-    c.width = Math.round(w * dpr);
-    c.height = Math.round(h * dpr);
-  }
-  canvas.style.width = `${w}px`;
-  canvas.style.height = `${h}px`;
-  scene = { theme: readTheme(document.documentElement), view, nodes, paths: view.edges.map((e) => measure(e.segments)) };
-  for (const button of surface.querySelectorAll('button')) {
-    const box = view.boxes.get(button.dataset.id);
-    Object.assign(button.style, {
-      left: `${box.x * scale}px`, top: `${box.y * scale}px`, width: `${box.w * scale}px`, height: `${box.h * scale}px`,
-    });
-  }
-  redraw();
 }
 
 function show(id, pin) {
@@ -90,7 +28,7 @@ function show(id, pin) {
   $('d-where').textContent = `${node.file}:${node.line}`;
   $('drawer').classList.add('open');
   $('drawer').inert = false;
-  redraw();
+  view.redraw();
 }
 
 function hide() {
@@ -98,13 +36,12 @@ function hide() {
   state.pinned = false;
   $('drawer').classList.remove('open');
   $('drawer').inert = true;
-  redraw();
+  view.redraw();
 }
 
 function setMode(mode) {
   state.mode = mode;
-  state.clock = 0;
-  redraw();
+  view.restart();
 }
 
 function build() {
@@ -123,34 +60,20 @@ function build() {
     document.querySelector('input[value=full]').checked = true;
   }
 
-  let timer;
-  for (const node of [...graph.nodes]) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.id = node.id;
-    button.className = ROLE_COLOR[node.role];
-    button.setAttribute('aria-label', `${node.label}, ${node.role.replaceAll('_', ' ')}, ${node.file} line ${node.line}`);
-    button.addEventListener('click', () => show(node.id, true));
-    button.addEventListener('pointerenter', () => { timer = setTimeout(() => { if (!state.pinned) show(node.id, false); }, 150); });
-    button.addEventListener('pointerleave', () => clearTimeout(timer));
-    surface.append(button);
-  }
+  view = createStage({
+    stage: $('stage'), surface: $('surface'), canvas, graph, nodes, activeSets,
+    selected: () => state.selected,
+    mode: () => state.mode,
+    buttonFor: (node) => hitTarget(node, {
+      label: `${node.label}, ${node.role.replaceAll('_', ' ')}, ${node.file} line ${node.line}`,
+      tone: ROLE_COLOR[node.role], onSelect: show, pinned: () => state.pinned,
+    }),
+  });
 
   $('close').addEventListener('click', hide);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 
-  $('pause').addEventListener('click', () => {
-    state.paused = !state.paused;
-    $('pause').textContent = state.paused ? '▶ play' : '⏸ pause';
-    $('status').textContent = state.paused ? '○ paused' : '● live';
-  });
-  const motion = () => {
-    $('pause').hidden = reduced.matches;
-    $('status').textContent = reduced.matches ? '○ still' : state.paused ? '○ paused' : '● live';
-    if (scene) redraw();
-  };
-  reduced.addEventListener('change', motion);
-  motion();
+  wirePause($('pause'), $('status'), [view]);
 
   $('embed').addEventListener('click', async () => {
     const file = decodeURIComponent(location.pathname.split('/').pop() || 'graph.html').replaceAll('"', '%22');
@@ -176,9 +99,7 @@ function build() {
     grip.addEventListener('pointerup', () => grip.removeEventListener('pointermove', move), { once: true });
   });
 
-  new ResizeObserver(reflow).observe(stage);
-  reflow();
-  requestAnimationFrame(tick);
+  view.start();
 }
 
 build();

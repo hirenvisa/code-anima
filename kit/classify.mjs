@@ -35,7 +35,7 @@ export function classify(analyses) {
 const FRAMEWORKS = [
   ['NestJS', /@nestjs\//], ['Express', /['"]express['"]/], ['Fastify', /['"]fastify['"]/], ['Next.js', /['"]next[/'"]/],
   ['Django', /\bdjango\b/], ['FastAPI', /\bfastapi\b/], ['Flask', /\bflask\b/],
-  ['Spring', /org\.springframework/], ['gRPC', /grpc/i], ['Gin', /gin-gonic/],
+  ['ASP.NET Core', /Microsoft\.AspNetCore/], ['Spring', /org\.springframework/], ['gRPC', /grpc/i], ['Gin', /gin-gonic/],
 ];
 
 export function detectFramework(analyses) {
